@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <title>그때, 그 기업의, 그 디자인</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="삼성,월간디자인,잡지,선경,인켈,엘렉스컴퓨터">
+  <meta name="description" content="여러 기업의 광고잡지를 보는 곳 입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="sam.css">
+</head>
+<body>
+
+  <section>
+    <img src="sss.png" alt="선경 그룹 로고 입니다." class="logo">
+    <img src="photo/sampic/pic.png" alt="삼성 퍼펙트 세탁기." class="img1" onclick="openModal(0)">
+    <img src="photo/sampic/pic19.png" alt="밥솥." class="img2" onclick="openModal(1)">
+    <img src="photo/sampic/pic21.png" alt="다리미." class="img3" onclick="openModal(2)">
+    <img src="photo/sampic/pic10.png" alt="얼룩말." class="img4" onclick="openModal(3)">
+    <img src="photo/sampic/pic14.png" alt="집." class="img8" onclick="openModal(4)">
+    <img src="photo/sampic/pic3.png" alt="애니콜." class="img6" onclick="openModal(5)">
+    <img src="photo/sampic/pic2.png" alt="아이." class="img7" onclick="openModal(6)">
+    <img src="photo/sampic/pic20.png" alt="청소기." class="img5" onclick="openModal(7)">
+    <img src="0.png" alt="그리드,삼성." class="img0">
+  </section>
+  
+  <section class="big">
+    <article class="side"></article>
+    <article class="top"></article>
+    <article class="thick"></article>
+    <article class="black"></article>
+    <article class="line1"></article>
+    <article class="paper1"></article>
+    <article class="grid1"></article>
+  </section>
+
+  <nav>
+    <a href="index.html" class="first">첫 화면</a>
+  </nav>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div class="slider-wrapper" id="sliderWrapper">
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic.png" alt="삼성 퍼펙트 세탁기."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic19.png" alt="밥솥."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic21.png" alt="다리미."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic10.png" alt="얼룩말."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic14.png" alt="집."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic3.png" alt="애니콜."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic2.png" alt="아이."></div>
+      <div class="slide-box"><img class="expanded-img" src="photo/sampic/pic20.png" alt="청소기."></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modalOverlay');
+    const wrapper = document.getElementById('sliderWrapper');
+
+    function openModal(index) {
+        modal.style.display = 'flex';
+        const slideWidth = wrapper.clientWidth;
+        wrapper.scrollLeft = slideWidth * index;
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+   
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal || e.target === wrapper) closeModal();
+    });
+  </script>
+
+</body>
+</html>
